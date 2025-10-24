@@ -98,10 +98,6 @@ let passwordValue1 = document.querySelector(".password-value1")
 let passwordValue2 = document.querySelector(".password-value2")
 let passwordLength = 15;
 
-function passwordGetter () {
-  randomPwd1()
-  randomPwd2()
-}
 
 function randomPwd1() {
   let generatedPsw1 = "";
@@ -110,18 +106,31 @@ function randomPwd1() {
     let randomPass1 = characters[randomPassIndex];
     generatedPsw1 += randomPass1;
   }
-  passwordValue1.textContent = generatedPsw1
-  console.log(generatedPsw1);
+  // passwordValue1.textContent = generatedPsw1
+  // console.log(generatedPsw1);
+  return generatedPsw1
 }
 
-
-function randomPwd2() {
-  let generatedPsw2 = "";
-  for (let i = 0; i <= passwordLength; i++) {
-    let randomPassIndex = Math.floor(Math.random() * characters.length);
-    let randomPass2 = characters[randomPassIndex];
-    generatedPsw2 += randomPass2;
-  }
-  passwordValue2.textContent = generatedPsw2
-  console.log(generatedPsw2);
+function passwordGetter () {
+  
+  let pass1 = randomPwd1()
+  let pass2 = randomPwd1()
+  passwordValue1.textContent = pass1
+  passwordValue2.textContent = pass2
+  // randomPwd1()
+  // randomPwd2()
+  console.log(pass1)
+  console.log(pass2)
+  
 }
+
+// function randomPwd2() {
+//   let generatedPsw2 = "";
+//   for (let i = 0; i <= passwordLength; i++) {
+//     let randomPassIndex = Math.floor(Math.random() * characters.length);
+//     let randomPass2 = characters[randomPassIndex];
+//     generatedPsw2 += randomPass2;
+//   }
+//   passwordValue2.textContent = generatedPsw2
+//   console.log(generatedPsw2);
+// }
